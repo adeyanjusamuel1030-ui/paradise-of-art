@@ -263,10 +263,16 @@
   }
   .summary-label{font-size:.78rem;letter-spacing:.11em;text-transform:uppercase;color:#bdbdbd;font-weight:600;margin:0 0 8px}
   .picker-actions{display:flex;flex-wrap:wrap;gap:10px}
-  .btn-copy{
-    appearance:none;border:0;background:#fff;color:#000;border-radius:999px;
-    padding:13px 20px;font:inherit;font-weight:600;cursor:pointer;flex:1;min-width:150px;
+  .btn-email{
+    display:inline-flex;align-items:center;justify-content:center;text-align:center;
+    background:#fff;color:#000;border-radius:999px;text-decoration:none;
+    padding:13px 20px;font-weight:600;flex:1 1 100%;min-width:200px;
   }
+  .btn-ghost{
+    appearance:none;background:transparent;border:1px solid #fff;color:#fff;border-radius:999px;
+    padding:12px 18px;font:inherit;font-weight:500;cursor:pointer;flex:1;min-width:150px;
+  }
+  .btn-email:hover,.btn-ghost:hover{text-decoration:underline;text-underline-offset:4px}
   .btn-ig{
     display:inline-flex;align-items:center;justify-content:center;text-decoration:none;
     border:1px solid #fff;color:#fff;border-radius:999px;padding:12px 18px;font-weight:500;flex:1;min-width:170px;text-align:center;
@@ -364,14 +370,16 @@
     .slide--reel .slide-media{width:100%;height:auto;aspect-ratio:16/9}
     .slide-ui{opacity:1}
     .ui-bl{max-width:62%}
-    .circle-btn{width:48px;height:48px;font-size:.46rem}
+    /* Phones have no hover, so the View Photo button stays visible
+       and tappable instead of waiting for a reveal */
+    .circle-btn{width:48px;height:48px;font-size:.46rem;opacity:1}
     .grid{grid-template-columns:repeat(2, 1fr);gap:32px 12px}
     .selected{padding:12vh 16px}
     .contact{padding:8vh 14px 4vh}
     .contact-card{grid-template-columns:1fr;min-height:0;padding:26px 20px}
     .picker{padding:22px 18px}
     .picker-actions{flex-direction:column}
-    .btn-copy,.btn-ig{width:100%}
+    .btn-email,.btn-ghost,.btn-ig{width:100%}
     .final-cta{padding:10vh 16px 12vh}
     .fc-btn{width:100%;min-width:0;align-items:center;text-align:center}
     .sy{padding:5vh 16px 8vh}
@@ -855,12 +863,12 @@
     <div class="contact-card">
       <div class="contact-left">
         <h2>Book a shoot<br />→ Get in touch</h2>
-        <p class="intro">Pick what you need, choose a date and a time slot, then copy your request and send it to Sam — by Instagram, phone or email. He confirms every booking personally.</p>
+        <p class="intro">Pick what you need, choose a date and a time slot, then send your request straight to Sam&rsquo;s email — Sadeyanju15@gmail.com. He confirms every booking personally.</p>
 
         <ul class="booking-types">
           <li><span class="num">01</span><strong>Choose a service</strong><span class="desc">Photography, creative direction, fashion &amp; editorial, videography, or branding &amp; commercial content.</span></li>
           <li><span class="num">02</span><strong>Pick your slot</strong><span class="desc">A date that suits you, and morning, afternoon, golden hour or after dark.</span></li>
-          <li><span class="num">03</span><strong>Send the request</strong><span class="desc">Copy it, paste it into an Instagram DM or email, and Sam will confirm.</span></li>
+          <li><span class="num">03</span><strong>Send it to Sam&rsquo;s email</strong><span class="desc">Tap the email button — your email app opens with your booking filled in and addressed to Sadeyanju15@gmail.com. Just press send.</span></li>
         </ul>
 
         <div class="direct-contacts" aria-label="Direct contact details">
@@ -873,7 +881,7 @@
 
       <div class="picker" aria-label="Booking slot picker">
         <h3>Your booking slot</h3>
-        <p class="picker-sub">Tap to choose — your request updates as you go.</p>
+        <p class="picker-sub">Tap to choose — your request updates as you go, ready to email to Sam.</p>
 
         <fieldset class="field">
           <legend>Service</legend>
@@ -907,21 +915,27 @@
         </div>
 
         <div class="field">
+          <label for="bookContact">Your email or phone</label>
+          <input type="text" id="bookContact" placeholder="So Sam can reply to you" autocomplete="email" />
+        </div>
+
+        <div class="field">
           <label for="bookDetail">Shoot idea — optional</label>
           <input type="text" id="bookDetail" placeholder="e.g. Family portraits in London" />
         </div>
 
         <div>
-          <p class="summary-label">Your request</p>
+          <p class="summary-label">Your request · goes to Sadeyanju15@gmail.com</p>
           <div class="summary" id="bookSummary" aria-live="polite"></div>
         </div>
 
         <div class="picker-actions">
-          <button type="button" class="btn-copy" id="copyBtn">Copy booking request</button>
+          <a class="btn-email" id="emailBtn" href="mailto:Sadeyanju15@gmail.com?subject=Booking%20request">Email my booking to Sam →</a>
+          <button type="button" class="btn-ghost" id="copyBtn">Copy booking request</button>
           <a class="btn-ig" href="https://www.instagram.com/sam.yanju/" target="_blank" rel="noopener">Message @sam.yanju ↗</a>
         </div>
         <p class="copy-status" id="copyStatus" aria-live="polite"></p>
-        <p class="picker-foot">Prefer to talk? Call <a href="tel:+447462164776" style="color:#fff;text-decoration:underline;text-underline-offset:3px">07462164776</a> or email <a href="mailto:Sadeyanju15@gmail.com" style="color:#fff;text-decoration:underline;text-underline-offset:3px">Sadeyanju15@gmail.com</a> — paste your copied request into the email.</p>
+        <p class="picker-foot">The email button opens your own email app with your booking filled in and addressed to Sam at Sadeyanju15@gmail.com — just press send and he&rsquo;ll get it in his inbox. Prefer to talk? Call <a href="tel:+447462164776" style="color:#fff;text-decoration:underline;text-underline-offset:3px">07462164776</a>.</p>
       </div>
     </div>
   </section>
@@ -930,10 +944,10 @@
   <section class="final-cta" aria-label="Book a shoot">
     <p class="fc-label">Booking Slot</p>
     <h2>Ready to book your shoot?</h2>
-    <p class="fc-text">Choose your slot above, then reach out in whichever way suits you best. Every booking is confirmed personally — tell us the service, your date and your idea, and we&rsquo;ll take it from there.</p>
+    <p class="fc-text">Choose your slot above and send it straight to Sam&rsquo;s email — or reach out by phone or Instagram. Every booking is confirmed personally.</p>
     <div class="fc-actions">
       <a class="fc-btn primary" href="tel:+447462164776"><small>Phone</small><span>07462164776 ↗</span></a>
-      <a class="fc-btn" href="mailto:Sadeyanju15@gmail.com?subject=Booking%20enquiry"><small>Email</small><span>Sadeyanju15@gmail.com ↗</span></a>
+      <a class="fc-btn" href="mailto:Sadeyanju15@gmail.com?subject=Booking%20request"><small>Email</small><span>Sadeyanju15@gmail.com ↗</span></a>
       <a class="fc-btn" href="https://www.instagram.com/sam.yanju/" target="_blank" rel="noopener"><small>Instagram</small><span>@sam.yanju ↗</span></a>
     </div>
     <p class="fc-close">See differently. Create intentionally.</p>
@@ -1050,8 +1064,10 @@
   var summaryEl = document.getElementById("bookSummary");
   var dateEl = document.getElementById("bookDate");
   var nameEl = document.getElementById("bookName");
+  var contactEl = document.getElementById("bookContact");
   var detailEl = document.getElementById("bookDetail");
   var copyBtn = document.getElementById("copyBtn");
+  var emailBtn = document.getElementById("emailBtn");
   var copyStatus = document.getElementById("copyStatus");
   function selectedIn(group) {
     var g = document.querySelector('[data-group="' + group + '"]');
@@ -1072,11 +1088,19 @@
     lines.push("Preferred date: " + fmtDate(dateEl ? dateEl.value : ""));
     lines.push("Time slot: " + (selectedIn("slot") || "Afternoon"));
     if (nameEl && nameEl.value.trim()) lines.push("Name: " + nameEl.value.trim());
+    if (contactEl && contactEl.value.trim()) lines.push("My email / phone: " + contactEl.value.trim());
     if (detailEl && detailEl.value.trim()) lines.push("Shoot idea: " + detailEl.value.trim());
     lines.push("Found via Paradise of Art — please let me know if that slot works. Thank you!");
     return lines.join("\n");
   }
-  function renderSummary() { if (summaryEl) summaryEl.textContent = bookingText(); }
+  function renderSummary() {
+    var text = bookingText();
+    if (summaryEl) summaryEl.textContent = text;
+    if (emailBtn) {
+      var subject = "Booking request — " + (selectedIn("service") || "Photography");
+      emailBtn.href = "mailto:Sadeyanju15@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text);
+    }
+  }
   document.querySelectorAll(".chips").forEach(function (group) {
     group.querySelectorAll(".chip").forEach(function (chip) {
       chip.addEventListener("click", function () {
@@ -1086,13 +1110,13 @@
       });
     });
   });
-  [dateEl, nameEl, detailEl].forEach(function (el) {
+  [dateEl, nameEl, contactEl, detailEl].forEach(function (el) {
     if (el) { el.addEventListener("input", renderSummary); el.addEventListener("change", renderSummary); }
   });
   if (copyBtn) {
     copyBtn.addEventListener("click", function () {
       var text = bookingText();
-      function done() { if (copyStatus) copyStatus.textContent = "Copied — now paste it into your Instagram DM or email to Sam."; }
+      function done() { if (copyStatus) copyStatus.textContent = "Copied — paste it into a message, or just use the email button above to send it straight to Sam."; }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(done).catch(function () { if (copyStatus) copyStatus.textContent = text; });
       } else if (copyStatus) { copyStatus.textContent = text; }
